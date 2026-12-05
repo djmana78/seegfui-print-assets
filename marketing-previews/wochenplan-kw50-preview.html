@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seegfui Wochenplan KW50 – 7.–13. Dez 2026</title>
+<style>
+  :root {
+    --see-blau: #1a6e8a;
+    --see-blau-hell: #e8f4f8;
+    --gruen: #2d7a47;
+    --gruen-hell: #e8f5ee;
+    --orange: #c75e1a;
+    --rot: #b91c1c;
+    --rot-hell: #fde8e8;
+    --grau: #444;
+    --border: #ddd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f0f2f5;
+    color: #222;
+    padding: 24px 16px;
+  }
+  header {
+    max-width: 1060px;
+    margin: 0 auto 32px;
+    background: var(--see-blau);
+    color: white;
+    padding: 28px 32px;
+    border-radius: 12px;
+  }
+  header h1 { font-size: 1.6rem; margin-bottom: 6px; }
+  header p { opacity: 0.85; font-size: 0.95rem; }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .badge-organisch { background: #d4edda; color: #155724; }
+  .badge-ig { background: #e1306c; color: white; }
+  .badge-fb { background: #1877f2; color: white; }
+  .badge-ki { background: #fff3cd; color: #856404; }
+  .badge-ok { background: #e3f4e6; color: #1e7a34; }
+  .badge-warn { background: #fde8e8; color: var(--rot); }
+  .section-title {
+    max-width: 1060px;
+    margin: 0 auto 16px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--grau);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding-left: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .posts-grid {
+    max-width: 1060px;
+    margin: 0 auto 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+  }
+  .post-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+  }
+  .post-card.blocked { border: 2px solid var(--orange); }
+  .post-card .image-wrap {
+    position: relative;
+    height: 260px;
+    background: #f5f5f5;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .post-card .image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .post-card .image-wrap .placeholder {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+  }
+  .post-card .image-wrap .placeholder .icon { font-size: 2.5rem; margin-bottom: 8px; }
+  .post-card .image-wrap .placeholder .label { font-size: 0.82rem; font-weight: 600; color: var(--orange); }
+  .post-card .image-wrap .placeholder .sub { font-size: 0.75rem; margin-top: 4px; color: #aaa; }
+  .post-card .image-wrap .date-chip {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(0,0,0,0.65);
+    color: white;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .post-card .image-wrap .channel-chips {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    display: flex;
+    gap: 5px;
+  }
+  .post-card .body {
+    padding: 14px 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .post-card .product-name {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--see-blau);
+    line-height: 1.3;
+  }
+  .post-card .price-line {
+    font-size: 0.85rem;
+    color: #555;
+  }
+  .post-card .price-line a {
+    color: var(--see-blau);
+    text-decoration: none;
+  }
+  .post-card .caption-box {
+    background: #f7f9fc;
+    border-left: 3px solid var(--see-blau);
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #333;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .post-card .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .post-card .check-list {
+    font-size: 0.78rem;
+    color: #555;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .post-card .check-list .ok { color: var(--gruen); }
+  .post-card .check-list .warn { color: var(--orange); }
+  .post-card .check-list .blocked-note { color: var(--rot); font-weight: 600; }
+  .ads-box {
+    max-width: 1060px;
+    margin: 0 auto 40px;
+    background: white;
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .ads-box h3 { font-size: 1rem; margin-bottom: 14px; color: var(--grau); }
+  .ads-box table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  .ads-box th { text-align: left; padding: 8px 10px; background: #f0f2f5; color: #555; font-weight: 600; }
+  .ads-box td { padding: 8px 10px; border-top: 1px solid var(--border); }
+  .preise-box {
+    max-width: 1060px;
+    margin: 0 auto 40px;
+    background: white;
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    font-size: 0.86rem;
+    color: #555;
+  }
+  .preise-box h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; color: var(--grau); }
+  .preise-box code { background: #f0f2f5; padding: 2px 6px; border-radius: 4px; font-size: 0.82rem; }
+  .blocked-banner {
+    max-width: 1060px;
+    margin: 0 auto 24px;
+    background: #fff8f0;
+    border: 2px solid var(--orange);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    color: var(--orange);
+  }
+  .blocked-banner strong { display: block; margin-bottom: 6px; font-size: 0.95rem; }
+  .footer {
+    max-width: 1060px;
+    margin: 20px auto 0;
+    font-size: 0.78rem;
+    color: #888;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<header><h1>Wochenplan KW50 – Mo 7. bis So 13. Dez 2026</h1><p>CMO · Organisch · 7 Posts, täglich (Mo–Fr 18:30, Sa/So 11:00) · Ammersee 3 + Mützen-Collage (alle Seen), Starnberger See 2, Tegernsee 1 · Ads PAUSED, 0 € Spend</p><p style="margin-top:10px;font-size:.82rem;opacity:.7">Erstellt: Sa 5.12.2026 · SEE-11074 · Bilder: SEE-12151 · Preise live 4.12. geprüft. Keine Rabatte, keine Bio-Claims, keine T-Shirts.</p></header>
+<div class="section-title">📅 Organische Posts (7)</div><div class="posts-grid">
+<div class="post-card"><div class="image-wrap"><img src="https://cdn.jsdelivr.net/gh/djmana78/seegfui-print-assets@b0a6fbc9022393c2362837997d5c8218246b8788/social/see12151/kw50-p1-ostufer-zip-haubngfui-ammersee-nelson-kombi-lifestyle_overlay.png" alt="KI-Lifestyle-Szene" style="width:100%;display:block"><div class="date-chip">Mo 7.12. · 18:30</div><div class="channel-chips"><span class="badge badge-ig">IG</span><span class="badge badge-fb">FB</span></div></div><div class="body"><div class="product-name">Ammersee: Ostufer Zip-Hoodie + Haubngfui Ammersee NELSON (Kombi)</div><div class="price-line">79,90 € · 32,90 €</div><div class="meta-row"><span class="badge badge-organisch">Organisch</span><span class="badge badge-ki">🤖 KI-erstellt</span></div><div class="caption-box">Frostmorgen am Ostufer: Zip-Hoodie zu, Haubn auf, und der Blick geht rüber zum Westufer. ❄️
+
+Ostufer Zip-Hoodie | 79,90 € → seegfui.de/produkt/ammersee-ostufer-unisex-zip-hoodie/?utm_source=instagram&amp;utm_medium=post&amp;utm_campaign=zip-ostufer-kw50
+Haubngfui Ammersee NELSON | 32,90 € → seegfui.de/produkt/haubngfui-ammersee-nelson/?utm_source=instagram&amp;utm_medium=post&amp;utm_campaign=haubngfui-nelson-kw50
+
+#ammersee #ostufer #ziphoodie #haubn #fünfseenland #seegfui #liabzumsee 🤖 KI-erstellt</div></div></div>
+<div class="post-card"><div class="image-wrap"><img src="https://cdn.jsdelivr.net/gh/djmana78/seegfui-print-assets@08c6b75d5b94405c8b1bee80f67c093071fe5dbc/social/see12151/kw50-p2-nix-wia-an-see-starnberger-see-tasse-winterfenster-lifestyle_overlay.png" alt="KI-Lifestyle-Szene" style="width:100%;display:block"><div class="date-chip">Di 8.12. · 18:30</div><div class="channel-chips"><span class="badge badge-ig">IG</span><span class="badge badge-fb">FB</span></div></div><div class="body"><div class="product-name">Starnberger See: Emaille-Spruchtasse „Nix wia an See“</div><div class="price-line">20,90 €</div><div class="meta-row"><span class="badge badge-organisch">Organisch</span><span class="badge badge-ki">🤖 KI-erstellt</span></div><div class="caption-box">Blaue Stunde am Fenster, die Lichter von Starnberg im Wasser. Dazu ein heißer Tee. Nix wia an See. ☕
+
+Emaille-Spruchtasse Starnberger See „Nix wia an See“ | 20,90 € → seegfui.de/produkt/emaille-spruchtasse-starnberger-see-nix-wia-an-see/?utm_source=instagram&amp;utm_medium=post&amp;utm_campaign=tasse-starnberg-kw50
+
+#starnbergersee #tasse #geschenkidee #fünfseenland #seegfui #liabzumsee 🤖 KI-erstellt</div></div></div>
+<div class="post-card"><div class="image-wrap"><img src="https://cdn.jsdelivr.net/gh/djmana78/seegfui-print-assets@b0a6fbc9022393c2362837997d5c8218246b8788/social/see12151/kw50-p3-westufer-hoodie-haubngfui-ammersee-rio-kombi-lifestyle_overlay.png" alt="KI-Lifestyle-Szene" style="width:100%;display:block"><div class="date-chip">Mi 9.12. · 18:30</div><div class="channel-chips"><span class="badge badge-ig">IG</span><span class="badge badge-fb">FB</span></div></div><div class="body"><div class="product-name">Ammersee: Westufer Hoodie + Haubngfui Ammersee RIO (Kombi)</div><div class="price-line">75,90 € · 29,90 €</div><div class="meta-row"><span class="badge badge-organisch">Organisch</span><span class="badge badge-ki">🤖 KI-erstellt</span></div><div class="caption-box">Spätnachmittag am Westufer, mit dem Radl unterm Lindenlaub durch. Hoodie und Haubn, mehr braucht's nicht. 🚲
+
+Westufer Hoodie | 75,90 € → seegfui.de/produkt/ammersee-westufer-unisex-hoodie/?utm_source=instagram&amp;utm_medium=post&amp;utm_campaign=hoodie-westufer-kw50
+Haubngfui Ammersee RIO | 29,90 € → seegfui.de/produkt/haubngfui-ammersee-rio/?utm_source=instagram&amp;utm_medium=post&amp;utm_campaign=haubngfui-rio-kw50
+
+#ammersee #westufer #hoodie #haubn #fünfseenland #seegfui #liabzumsee 🤖 KI-erstellt</div></div></div>
+<div class="post-card"><div class="image-wrap"><img src="https://cdn.jsdelivr.net/gh/djmana78/seegfui-print-assets@b14a2f307cba5981a343586bf43646cce05c1caa/social/see12016/kw48-extra-advent-haubngfui-muetzen-collage_overlay.png" alt="KI-Lifestyle-Szene" style="width:100%;display:block"><div class="date-chip">Do 10.12. · 18:30</div><div class="channel-chips"><span class="badge badge-ig">IG</span><span class="badge badge-fb">FB</span></div></div><div class="body"><div class="product-name">Alle Seen: Haubngfui Mützen-Collage</div><div class="price-line">ab 29,90 €</div><div class="meta-row"><span class="badge badge-organisch">Organisch</span><span class="badge badge-ki">🤖 KI-erstellt</span></div><div class="caption-box">Vier Mützen, drei Seen: Die Haubngfui-Kollektion für kalte Tage am Wasser. 🧶
+
+Haubngfui Ammersee RIO | 29,90 € → seegfui.de/produkt/haubngfui-ammersee-rio/?utm_source=instagram&amp;utm_medium=post&amp;utm_campaign=haubngfui-collage-kw50
+Haubngfui Starnberger See STAU295 | 32,90 € → seegfui.de/produkt/haubngfui-starnberger-see-stau295/?utm_source=instagram&amp;utm_medium=post&amp;utm_campaign=haubngfui-collage-kw50
+Haubngfui Tegernsee Fisherman | 34,90 € → seegfui.de/produkt/haubngfui-tegernsee-fisherman/?utm_source=instagram&amp;utm_medium=post&amp;utm_campaign=haubngfui-collage-kw50
+
+#haubn #haubngfui #mütze #ammersee #starnbergersee #tegernsee #seegfui 🤖 KI-erstellt</div></div></div>
+<div class="post-card"><div class="image-wrap"><img src="https://cdn.jsdelivr.net/gh/djmana78/seegfui-print-assets@08c6b75d5b94405c8b1bee80f67c093071fe5dbc/social/see12151/kw50-p4-seehnsucht-starnberger-see-haubngfui-fisherman-kombi-lifestyle_overlay.png" alt="KI-Lifestyle-Szene" style="width:100%;display:block"><div class="date-chip">Fr 11.12. · 18:30</div><div class="channel-chips"><span class="badge badge-ig">IG</span><span class="badge badge-fb">FB</span></div></div><div class="body"><div class="product-name">Starnberger See: Seehnsucht Hoodie + Haubngfui Starnberger See Fisherman (Kombi)</div><div class="price-line">63,90 € · 34,90 €</div><div class="meta-row"><span class="badge badge-organisch">Organisch</span><span class="badge badge-ki">🤖 KI-erstellt</span></div><div class="caption-box">Adventsfahrt auf dem Starnberger See: Lichterkette an der Reling, Seehnsucht im Herzen. ✨
+
+Seehnsucht Starnberger See Hoodie | 63,90 € → seegfui.de/produkt/seehnsucht-starnberger-see-unisex-hoodie/?utm_source=instagram&amp;utm_medium=post&amp;utm_campaign=hoodie-seehnsucht-kw50
+Haubngfui Starnberger See Fisherman | 34,90 € → seegfui.de/produkt/haubngfui-starnberger-see-fisherman/?utm_source=instagram&amp;utm_medium=post&amp;utm_campaign=haubngfui-fisherman-kw50
+
+#starnbergersee #seehnsucht #hoodie #haubn #fünfseenland #seegfui #liabzumsee 🤖 KI-erstellt</div></div></div>
+<div class="post-card"><div class="image-wrap"><img src="https://cdn.jsdelivr.net/gh/djmana78/seegfui-print-assets@08c6b75d5b94405c8b1bee80f67c093071fe5dbc/social/see12151/kw50-p5-am-see-dahoam-ammersee-tasse-advent-lifestyle_overlay.png" alt="KI-Lifestyle-Szene" style="width:100%;display:block"><div class="date-chip">Sa 12.12. · 11:00</div><div class="channel-chips"><span class="badge badge-ig">IG</span><span class="badge badge-fb">FB</span></div></div><div class="body"><div class="product-name">Ammersee: Emaille-Spruchtasse „Am See dahoam“</div><div class="price-line">20,90 €</div><div class="meta-row"><span class="badge badge-organisch">Organisch</span><span class="badge badge-ki">🤖 KI-erstellt</span></div><div class="caption-box">Backvormittag vor dem 3. Advent: Plätzchen, zwei Kerzen und der Ammersee im Fenster. Am See dahoam. 🕯️
+
+Emaille-Spruchtasse Ammersee „Am See dahoam“ | 20,90 € → seegfui.de/produkt/emaille-spruchtasse-ammersee-am-see-dahoam/?utm_source=instagram&amp;utm_medium=post&amp;utm_campaign=tasse-ammersee-kw50
+
+#ammersee #tasse #advent #geschenkidee #fünfseenland #seegfui #liabzumsee 🤖 KI-erstellt</div></div></div>
+<div class="post-card"><div class="image-wrap"><img src="https://cdn.jsdelivr.net/gh/djmana78/seegfui-print-assets@08c6b75d5b94405c8b1bee80f67c093071fe5dbc/social/see12151/kw50-p6-love-zip-tegernsee-haubngfui-stau295-kombi-lifestyle_overlay.png" alt="KI-Lifestyle-Szene" style="width:100%;display:block"><div class="date-chip">So 13.12. · 11:00</div><div class="channel-chips"><span class="badge badge-ig">IG</span><span class="badge badge-fb">FB</span></div></div><div class="body"><div class="product-name">Tegernsee: I ♥ Tegernsee Zip-Hoodie + Haubngfui Tegernsee STAU295 (Kombi)</div><div class="price-line">79,90 € · 32,90 €</div><div class="meta-row"><span class="badge badge-organisch">Organisch</span><span class="badge badge-ki">🤖 KI-erstellt</span></div><div class="caption-box">Reif auf der Alm, der Tegernsee tief unten. Zip-Hoodie und Haubn, dann kann der Winter kommen. 🏔️
+
+I ♥ Tegernsee Zip-Hoodie | 79,90 € → seegfui.de/produkt/love-zip-hoodie-tegernsee/?utm_source=instagram&amp;utm_medium=post&amp;utm_campaign=zip-tegernsee-kw50
+Haubngfui Tegernsee STAU295 | 32,90 € → seegfui.de/produkt/haubngfui-tegernsee-stau295/?utm_source=instagram&amp;utm_medium=post&amp;utm_campaign=haubngfui-stau-kw50
+
+#tegernsee #ziphoodie #haubn #fünfseenland #seegfui #liabzumsee 🤖 KI-erstellt</div></div></div>
+</div></body></html>
